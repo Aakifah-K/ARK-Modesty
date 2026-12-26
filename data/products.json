@@ -1,0 +1,148 @@
+{
+  "products": [
+    {
+      "name": "Everyday Chiffon",
+      "colour": "Dusk rose",
+      "swatch_colour": "#C4959C",
+      "shade": "blush",
+      "fabric": "chiffon",
+      "size": "180 x 70 cm",
+      "price": 189,
+      "photo": "",
+      "in_stock": true,
+      "featured": true
+    },
+    {
+      "name": "Everyday Chiffon",
+      "colour": "Olive grove",
+      "swatch_colour": "#7F8A5E",
+      "shade": "green",
+      "fabric": "chiffon",
+      "size": "180 x 70 cm",
+      "price": 189,
+      "photo": "",
+      "in_stock": true,
+      "featured": false
+    },
+    {
+      "name": "Crinkle Chiffon",
+      "colour": "Winter sky",
+      "swatch_colour": "#9DB4C8",
+      "shade": "blue",
+      "fabric": "chiffon",
+      "size": "180 x 70 cm",
+      "price": 199,
+      "photo": "",
+      "in_stock": true,
+      "featured": false
+    },
+    {
+      "name": "Premium Jersey",
+      "colour": "Espresso",
+      "swatch_colour": "#5B4034",
+      "shade": "earth",
+      "fabric": "jersey",
+      "size": "170 x 60 cm",
+      "price": 229,
+      "photo": "",
+      "in_stock": true,
+      "featured": false
+    },
+    {
+      "name": "Premium Jersey",
+      "colour": "Midnight",
+      "swatch_colour": "#1E2940",
+      "shade": "deep",
+      "fabric": "jersey",
+      "size": "170 x 60 cm",
+      "price": 229,
+      "photo": "",
+      "in_stock": true,
+      "featured": false
+    },
+    {
+      "name": "Premium Jersey",
+      "colour": "Oat",
+      "swatch_colour": "#D6C7AE",
+      "shade": "neutral",
+      "fabric": "jersey",
+      "size": "170 x 60 cm",
+      "price": 229,
+      "photo": "",
+      "in_stock": true,
+      "featured": false
+    },
+    {
+      "name": "Modal Soft",
+      "colour": "Harbour blue",
+      "swatch_colour": "#5C7C95",
+      "shade": "blue",
+      "fabric": "modal",
+      "size": "180 x 70 cm",
+      "price": 249,
+      "photo": "",
+      "in_stock": true,
+      "featured": false
+    },
+    {
+      "name": "Modal Soft",
+      "colour": "Mulberry",
+      "swatch_colour": "#6E3A55",
+      "shade": "deep",
+      "fabric": "modal",
+      "size": "180 x 70 cm",
+      "price": 249,
+      "photo": "",
+      "in_stock": true,
+      "featured": false
+    },
+    {
+      "name": "Modal Soft",
+      "colour": "Clay",
+      "swatch_colour": "#A76B52",
+      "shade": "earth",
+      "fabric": "modal",
+      "size": "180 x 70 cm",
+      "price": 249,
+      "photo": "",
+      "in_stock": true,
+      "featured": false
+    },
+    {
+      "name": "Silk Satin",
+      "colour": "Pearl",
+      "swatch_colour": "#E4DDD4",
+      "shade": "neutral",
+      "fabric": "silk",
+      "size": "180 x 75 cm",
+      "price": 449,
+      "photo": "",
+      "in_stock": true,
+      "featured": false
+    },
+    {
+      "name": "Silk Satin",
+      "colour": "Emerald",
+      "swatch_colour": "#245E4E",
+      "shade": "green",
+      "fabric": "silk",
+      "size": "180 x 75 cm",
+      "price": 449,
+      "photo": "",
+      "in_stock": true,
+      "featured": false
+    },
+    {
+      "name": "Silk Satin",
+      "colour": "Petal",
+      "swatch_colour": "#E2B8BE",
+      "shade": "blush",
+      "fabric": "silk",
+      "size": "180 x 75 cm",
+      "price": 449,
+      "photo": "",
+      "in_stock": true,
+      "featured": false
+    }
+  ]
+}

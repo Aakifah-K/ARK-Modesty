@@ -1,0 +1,102 @@
+# ARK Modesty admin setup (Decap CMS).
+# This file decides which forms the shop owner sees at yoursite/admin.
+
+backend:
+  name: git-gateway      # owner logs in with email and password through Netlify Identity
+  branch: main
+
+# Lets you test the admin on your own computer with "npx decap-server". Ignored on the live site.
+local_backend: true
+
+# Photos the owner uploads are saved here and published with the site.
+media_folder: "images/uploads"
+public_folder: "/images/uploads"
+
+site_url: "https://arkmodesty.co.za"
+display_url: "https://arkmodesty.co.za"
+logo_url: "/favicon.svg"
+
+collections:
+  - name: shop
+    label: "Shop"
+    editor:
+      preview: false
+    files:
+      - name: products
+        label: "Hijabs (products)"
+        file: "data/products.json"
+        description: "Add, edit, reorder or remove hijabs. The shop shows them in this order."
+        fields:
+          - label: "Hijabs"
+            name: products
+            widget: list
+            label_singular: "hijab"
+            add_to_top: true
+            summary: "{{fields.name}}, {{fields.colour}} (R{{fields.price}})"
+            fields:
+              - { label: "Product name", name: name, widget: string, hint: "For example: Modal Soft" }
+              - { label: "Colour name", name: colour, widget: string, hint: "For example: Harbour blue" }
+              - { label: "Price (Rand)", name: price, widget: number, value_type: int, min: 0 }
+              - label: "Photo"
+                name: photo
+                widget: image
+                required: false
+                hint: "A portrait photo works best (taller than wide). Without a photo, the shop draws a fabric swatch in the swatch colour below."
+              - label: "In stock"
+                name: in_stock
+                widget: boolean
+                default: true
+                hint: "Switch off to show the hijab as Sold out without deleting it."
+              - label: "Fabric"
+                name: fabric
+                widget: select
+                options:
+                  - { label: "Chiffon", value: chiffon }
+                  - { label: "Jersey", value: jersey }
+                  - { label: "Modal", value: modal }
+                  - { label: "Silk satin", value: silk }
+              - label: "Shade group"
+                name: shade
+                widget: select
+                hint: "Used for the colour filters on the shop."
+                options:
+                  - { label: "Blush", value: blush }
+                  - { label: "Earth", value: earth }
+                  - { label: "Green", value: green }
+                  - { label: "Blue", value: blue }
+                  - { label: "Neutral", value: neutral }
+                  - { label: "Deep", value: deep }
+              - { label: "Swatch colour", name: swatch_colour, widget: color, default: "#D4A0A0", hint: "Pick the closest colour to the fabric." }
+              - { label: "Size", name: size, widget: string, required: false, hint: "For example: 180 x 70 cm" }
+              - label: "Feature at the top of the page"
+                name: featured
+                widget: boolean
+                default: false
+                required: false
+                hint: "The first featured hijab is shown large next to the heading."
+
+      - name: settings
+        label: "Shop settings and colours"
+        file: "data/settings.json"
+        description: "Colours, wording, contact details, delivery fees and the WhatsApp number orders go to."
+        fields:
+          - label: "WhatsApp number for orders"
+            name: whatsapp_number
+            widget: string
+            pattern: ['^27[0-9]{9}$', "Start with 27 and leave out the first 0, with no spaces. 082 123 4567 becomes 27821234567."]
+            hint: "Start with 27 and leave out the first 0, with no spaces. 082 123 4567 becomes 27821234567."
+          - { label: "Delivery fee (Rand)", name: delivery_fee, widget: number, value_type: int, min: 0 }
+          - { label: "Free delivery on orders from (Rand)", name: free_delivery_from, widget: number, value_type: int, min: 0, hint: "Set to 0 if delivery is never free." }
+
+          - { label: "Background colour", name: colour_background, widget: color, default: "#FCF8F7" }
+          - { label: "Text colour", name: colour_text, widget: color, default: "#1A1A1A", hint: "Keep this dark if the background is light, so the text stays easy to read." }
+          - { label: "Accent colour", name: colour_accent, widget: color, default: "#D4A0A0", hint: "Used for highlights, selected filters and the cart badge." }
+          - { label: "Logo", name: logo, widget: image, required: false, hint: "Optional. A PNG with a transparent background looks best. Leave empty to use the built-in A monogram." }
+
+          - { label: "Tagline", name: tagline, widget: string }
+          - { label: "Main heading", name: hero_heading, widget: string }
+          - { label: "Text under the heading", name: hero_text, widget: text }
+          - { label: "Delivery and returns text", name: delivery_text, widget: text, hint: "Leave an empty line between paragraphs. The delivery fee line is added automatically." }
+          - { label: "About text", name: about_text, widget: text, hint: "Leave an empty line between paragraphs." }
+          - { label: "Email", name: email, widget: string, required: false }
+          - { label: "Instagram handle", name: instagram, widget: string, required: false, hint: "Without the @" }
