@@ -12,8 +12,8 @@ local_backend: true
 media_folder: "images/uploads"
 public_folder: "/images/uploads"
 
-site_url: "https://arkmodesty.co.za"
-display_url: "https://arkmodesty.co.za"
+site_url: "https://ark-modesty.netlify.app"
+display_url: "https://ark-modesty.netlify.app"
 logo_url: "/favicon.svg"
 
 collections:
