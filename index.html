@@ -170,9 +170,22 @@
         <label for="fCity">City and postal code</label>
         <input id="fCity" name="city" autocomplete="address-level2" required>
 
+        <fieldset class="pay-choice" id="payChoice" hidden>
+          <legend>How would you like to pay?</legend>
+          <label><input type="radio" name="payment" value="card" checked> Card, Apple Pay or Google Pay</label>
+          <label><input type="radio" name="payment" value="eft"> EFT (bank transfer)</label>
+        </fieldset>
+
         <p class="form-error" id="formError" role="alert" hidden></p>
         <button class="btn btn-primary btn-block" id="checkoutBtn" type="submit">Send order on WhatsApp</button>
         <p class="form-note" id="formNote">We reply to confirm stock and payment before anything is posted.</p>
+
+        <div class="pay-panel" id="payPanel" hidden>
+          <h3>Pay by card</h3>
+          <p>Your order total is <strong id="payAmount">R0</strong>. Tap below to pay securely with Yoco.</p>
+          <a class="btn btn-primary btn-block" id="payLink" href="#" target="_blank" rel="noopener">Pay with Yoco</a>
+          <p class="form-note">On the Yoco page, enter <strong id="payAmount2">R0</strong> and put your name in the reference, so we can match your payment to your order.</p>
+        </div>
       </form>
     </div>
   </aside>

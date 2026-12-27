@@ -44,6 +44,20 @@ Open **Shop**, then **Shop settings and colours**. Here you can change:
 
 Change what you need and publish.
 
+## Card payments with Yoco (optional)
+
+Customers can pay by card, Apple Pay or Google Pay through Yoco.
+
+1. Sign up for Yoco and set up your **Payment Page** in the Yoco App. This is one link where customers type the amount.
+2. Copy the Payment Page link.
+3. In the admin page, open **Shop settings and colours**, switch on **Card payments with Yoco**, paste the link, and publish.
+
+Customers then choose card or EFT at checkout. After sending their order on WhatsApp, card customers get a **Pay with Yoco** button and are told the exact amount to enter. The WhatsApp order says which way they chose to pay.
+
+Always check the payment in your Yoco App before sending the order. Never paste a secret key or password into the admin page: everything there is public.
+
+To stop card payments, switch it off again and publish.
+
 ## When an order comes in
 
 Orders arrive on WhatsApp with the items, total and delivery address.

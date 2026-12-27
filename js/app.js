@@ -33,6 +33,7 @@
   let SETTINGS = {};
   const state = { fabric: 'all', shade: 'all', cart: {} };
   const byId = (id) => PRODUCTS.find((p) => p.id === id);
+  const yocoOn = () => !!SETTINGS.yoco_enabled && /^https:\/\/\S+$/.test(String(SETTINGS.yoco_link || '').trim());
 
   // ---- Loading -------------------------------------------------------------
   async function loadData() {
@@ -106,6 +107,8 @@
       $('footerInstagram').textContent = 'Instagram @' + handle;
       $('footerInstagram').href = 'https://instagram.com/' + encodeURIComponent(handle);
     }
+    $('payChoice').hidden = !yocoOn();
+
     if (s.logo) {
       $('siteLogo').src = s.logo;
       $('siteLogo').hidden = false;
@@ -307,6 +310,9 @@
     $('delivery-fee').textContent = t.subtotal === 0 ? money(0) : (t.delivery === 0 ? 'Free' : money(t.delivery));
     $('total').textContent = money(t.total);
 
+    // The total may have changed, so hide any pay button shown for an earlier total.
+    $('payPanel').hidden = true;
+
     const empty = ids.length === 0;
     $('cartEmpty').hidden = !empty;
     $('cartTotals').hidden = empty;
@@ -371,6 +377,9 @@
       return `- ${q} x ${p.name}, ${p.colour} (${money(p.price * q)})`;
     });
 
+    const payByCard = yocoOn() && (form.querySelector('input[name="payment"]:checked') || {}).value === 'card';
+    const payLine = yocoOn() ? [`Payment: ${payByCard ? 'Card (Yoco)' : 'EFT'}`] : [];
+
     const message = [
       'Hello ARK Modesty, I would like to order:',
       ...lines,
@@ -378,6 +387,7 @@
       `Subtotal: ${money(t.subtotal)}`,
       `Delivery: ${t.delivery === 0 ? 'Free' : money(t.delivery)}`,
       `Total: ${money(t.total)}`,
+      ...payLine,
       '',
       `Name: ${form.name.value.trim()}`,
       `Phone: ${form.phone.value.trim()}`,
@@ -386,7 +396,17 @@
 
     const number = String(SETTINGS.whatsapp_number || '').replace(/\D/g, '');
     window.open(`https://wa.me/${number}?text=${encodeURIComponent(message)}`, '_blank', 'noopener');
-    $('formNote').textContent = 'WhatsApp has opened with your order. Tap send to place it, and we will reply to confirm payment.';
+    if (payByCard) {
+      $('payAmount').textContent = money(t.total);
+      $('payAmount2').textContent = money(t.total);
+      $('payLink').href = String(SETTINGS.yoco_link).trim();
+      $('payPanel').hidden = false;
+      $('formNote').textContent = 'WhatsApp has opened with your order. Tap send to place it, then pay below.';
+      $('payPanel').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    } else {
+      $('payPanel').hidden = true;
+      $('formNote').textContent = 'WhatsApp has opened with your order. Tap send to place it, and we will reply to confirm payment.';
+    }
   });
 
   // ---- Start ---------------------------------------------------------------

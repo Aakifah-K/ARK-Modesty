@@ -411,6 +411,18 @@ a { color: inherit; }
 }
 .checkout input[aria-invalid="true"], .checkout textarea[aria-invalid="true"] { border-color: #B3261E; }
 .checkout .btn { margin-top: 1.25rem; }
+.pay-choice { border: 0; padding: 0; margin: 1.25rem 0 0; }
+.pay-choice legend { font-weight: 500; font-size: 0.95rem; padding: 0; margin-bottom: 0.4rem; }
+.pay-choice label { display: flex; align-items: center; gap: 0.6rem; margin: 0.35rem 0; font-size: 0.95rem; cursor: pointer; }
+.pay-choice input { width: 1.1rem; height: 1.1rem; accent-color: var(--accent); }
+.pay-panel {
+  margin-top: 1.25rem; padding: 1rem 1.1rem;
+  border: 1px solid var(--rose); border-radius: 10px;
+  background: var(--rose-soft);
+}
+.pay-panel h3 { margin-bottom: 0.4rem; }
+.pay-panel p { margin: 0 0 0.75rem; }
+.pay-panel .btn { margin-top: 0.25rem; }
 .form-error { color: #B3261E; margin: 0.75rem 0 0; }
 .form-note { color: var(--muted); font-size: 0.9rem; margin-top: 0.75rem; }
 

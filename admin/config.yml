@@ -87,6 +87,18 @@ collections:
             hint: "Start with 27 and leave out the first 0, with no spaces. 082 123 4567 becomes 27821234567."
           - { label: "Delivery fee (Rand)", name: delivery_fee, widget: number, value_type: int, min: 0 }
           - { label: "Free delivery on orders from (Rand)", name: free_delivery_from, widget: number, value_type: int, min: 0, hint: "Set to 0 if delivery is never free." }
+          - label: "Card payments with Yoco"
+            name: yoco_enabled
+            widget: boolean
+            default: false
+            required: false
+            hint: "Switch on to let customers choose to pay by card. They still send their order on WhatsApp, then get a Pay with Yoco button."
+          - label: "Yoco Payment Page link"
+            name: yoco_link
+            widget: string
+            required: false
+            pattern: ['^(https://\S+)?$', "Paste the full link, starting with https:// and with no spaces."]
+            hint: "In the Yoco App, set up your Payment Page (the one link where customers type any amount) and copy its link here. Never paste a secret key or password: everything on this page is public."
 
           - { label: "Background colour", name: colour_background, widget: color, default: "#FCF8F7" }
           - { label: "Text colour", name: colour_text, widget: color, default: "#1A1A1A", hint: "Keep this dark if the background is light, so the text stays easy to read." }
